@@ -1,0 +1,33 @@
+{% extends "base/base.html" %}
+{% block title %}Login — {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<section style="min-height:80vh;display:flex;align-items:center;padding:48px 20px;background:linear-gradient(135deg,var(--surface-dark) 0%,var(--surface-dark) 60%,var(--primary-dark) 100%);">
+<div style="max-width:440px;margin:0 auto;width:100%;">
+<div class="lsl-card" style="padding:40px;">
+  <div style="text-align:center;margin-bottom:32px;">
+    <div class="lsl-brand-mark" style="justify-content:center;">
+      <span class="ley" style="color:var(--text);">LEY</span><span class="on">ON</span>
+    </div>
+    <p style="font-size:11px;letter-spacing:.2em;color:var(--text-muted);margin-top:4px;">SPORTS LIMITED</p>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;margin-top:24px;">Welcome Back</h1>
+    <p style="font-size:14px;color:var(--text-muted);margin-top:4px;">Sign in to your account</p>
+  </div>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="lsl-form-group">
+      <label class="lsl-form-label">Email or Phone</label>
+      <input type="text" name="identifier" required class="lsl-form-input" placeholder="you@example.com or +91...">
+    </div>
+    <div class="lsl-form-group">
+      <label class="lsl-form-label">Password</label>
+      <input type="password" name="password" required class="lsl-form-input" placeholder="Your password">
+    </div>
+    <button type="submit" class="btn btn-red btn-block btn-lg">Sign In</button>
+  </form>
+  <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--text-muted);">
+    New to Leyon Sports? <a href="/register/" style="color:var(--primary);font-weight:700;">Create account</a>
+  </p>
+</div>
+</div>
+</section>
+{% endblock %}

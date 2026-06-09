@@ -1,0 +1,37 @@
+{% extends "dashboard/base.html" %}
+{% load humanize %}
+{% block page_title %}Payments{% endblock %}
+{% block topbar_actions %}
+<a href="/dashboard/exports/payments/xlsx/" class="btn btn-outline btn-sm"><i class="fas fa-file-excel"></i> Excel</a>
+<a href="/dashboard/exports/payments/csv/" class="btn btn-outline btn-sm"><i class="fas fa-file-csv"></i> CSV</a>
+{% endblock %}
+{% block content %}
+<div class="dash-card">
+<table class="dash-table">
+<thead><tr><th>Txn ID</th><th>Player</th><th>Tournament</th><th>Amount</th><th>Method</th><th>Status</th><th>WhatsApp</th><th>Date</th><th>Actions</th></tr></thead>
+<tbody>
+{% for p in payments %}
+<tr>
+<td class="text-xs" style="font-family:monospace">{{ p.transaction_id }}</td>
+<td>{{ p.player.full_name|truncatechars:25 }}</td>
+<td>{{ p.tournament.title|truncatechars:25 }}</td>
+<td class="fw-700">₹{{ p.amount|floatformat:0|intcomma }}</td>
+<td>{{ p.get_method_display }}</td>
+<td><span class="badge badge-{% if p.status == 'success' %}success{% elif p.status == 'failed' %}danger{% else %}warning{% endif %}">{{ p.get_status_display }}</span></td>
+<td>{% if p.whatsapp_sent %}<span class="badge badge-success">✓ Sent</span>{% else %}<span class="badge badge-gray">—</span>{% endif %}</td>
+<td class="text-xs text-muted">{{ p.initiated_at|date:"d M H:i" }}</td>
+<td>
+{% if p.status == 'success' and not p.whatsapp_sent %}
+<form method="POST" action="/dashboard/payments/{{ p.transaction_id }}/retry-whatsapp/" style="display:inline">{% csrf_token %}
+<button class="btn btn-outline btn-sm" title="Retry WhatsApp"><i class="fab fa-whatsapp text-red"></i></button>
+</form>
+{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="9" class="empty"><i class="fas fa-credit-card"></i><p>No payments recorded yet</p></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

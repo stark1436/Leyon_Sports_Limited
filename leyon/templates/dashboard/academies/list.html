@@ -1,0 +1,27 @@
+{% extends "dashboard/base.html" %}
+{% block page_title %}Academies{% endblock %}
+{% block content %}
+<h1 class="dash-h1">Academy Partners</h1>
+<div class="filter-bar">
+<a href="?status=all" class="filter-tab {% if filter_status == 'all' %}active{% endif %}">All ({{ counts.all }})</a>
+<a href="?status=approved" class="filter-tab {% if filter_status == 'approved' %}active{% endif %}">Approved ({{ counts.approved }})</a>
+<a href="?status=pending" class="filter-tab {% if filter_status == 'pending' %}active{% endif %}">Pending ({{ counts.pending }})</a>
+<a href="?status=rejected" class="filter-tab {% if filter_status == 'rejected' %}active{% endif %}">Rejected ({{ counts.rejected }})</a>
+</div>
+<div style="background:#fff;border-radius:12px;border:1px solid #E5E7EB;overflow:hidden;">
+<table class="dash-table" style="border:none;">
+<thead><tr><th>Name</th><th>Owner</th><th>City</th><th>Capacity</th><th>Status</th><th>Applied</th><th></th></tr></thead><tbody>
+{% for a in academies %}
+<tr>
+<td><strong>{{ a.name }}</strong><div style="font-size:11px;color:#6B7280;">{{ a.academy_id }}</div></td>
+<td>{{ a.owner_name }}<div style="font-size:11px;color:#6B7280;">{{ a.owner_phone }}</div></td>
+<td>{{ a.city }}, {{ a.state }}</td>
+<td>{{ a.capacity }}</td>
+<td><span class="pill {% if a.status == 'approved' %}green{% elif a.status == 'pending' %}yellow{% else %}red{% endif %}">{{ a.get_status_display }}</span></td>
+<td>{{ a.created_at|date:"d M Y" }}</td>
+<td>{% if a.status == 'pending' %}<a href="/dashboard/academies/{{ a.academy_id }}/approve/" class="dash-btn dash-btn-primary dash-btn-sm">Approve</a>{% endif %}</td>
+</tr>
+{% empty %}<tr><td colspan="7" style="text-align:center;padding:60px;color:#6B7280;">No academy applications.</td></tr>{% endfor %}
+</tbody></table>
+</div>
+{% endblock %}

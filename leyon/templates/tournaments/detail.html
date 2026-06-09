@@ -1,0 +1,91 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+{% block title %}{{ tournament.title }} — {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<section style="position:relative;background:var(--surface-dark);color:#fff;overflow:hidden;">
+{% if tournament.banner %}<div style="position:absolute;inset:0;opacity:.4;"><img src="{{ tournament.banner.url }}" style="width:100%;height:100%;object-fit:cover;"></div>{% endif %}
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(13,13,13,.95) 100%);"></div>
+<div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:64px 20px 32px;">
+  <div style="display:inline-block;background:var(--primary);color:#fff;padding:5px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;">{{ tournament.get_status_display }} · {{ tournament.get_level_display }}</div>
+  <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:14px;">{{ tournament.title }}</h1>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.7);">
+    <span><i class="fas fa-running" style="color:var(--primary);margin-right:6px;"></i>{{ tournament.get_sport_display }}</span>
+    <span><i class="fas fa-map-marker-alt" style="color:var(--primary);margin-right:6px;"></i>{{ tournament.venue_name|default:tournament.city }}</span>
+    <span><i class="fas fa-calendar" style="color:var(--primary);margin-right:6px;"></i>{{ tournament.start_date|date:"d M" }} — {{ tournament.end_date|date:"d M Y" }}</span>
+    <span><i class="fas fa-users" style="color:var(--primary);margin-right:6px;"></i>{{ tournament.registered_count }}/{{ tournament.max_players }} registered</span>
+  </div>
+</div>
+</section>
+
+<section class="lsl-section" style="padding:32px 20px;">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:32px;" class="tournament-layout">
+
+<div>
+  <div class="lsl-card" style="padding:28px;margin-bottom:20px;">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:14px;">About this Tournament</h2>
+    {% if tournament.description %}<div style="line-height:1.7;white-space:pre-line;">{{ tournament.description }}</div>{% else %}<p style="color:var(--text-muted);">No description provided.</p>{% endif %}
+  </div>
+
+  {% if tournament.rules %}
+  <div class="lsl-card" style="padding:28px;margin-bottom:20px;">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:14px;">Rules & Regulations</h2>
+    <div style="line-height:1.7;white-space:pre-line;">{{ tournament.rules }}</div>
+    {% if tournament.rules_pdf %}<a href="{{ tournament.rules_pdf.url }}" target="_blank" class="btn btn-outline mt-3"><i class="fas fa-file-pdf"></i> Download Full Rules</a>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if tournament.prize_distribution or tournament.prize_pool %}
+  <div class="lsl-card" style="padding:28px;margin-bottom:20px;">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:14px;"><i class="fas fa-trophy" style="color:var(--primary);"></i> Prizes</h2>
+    {% if tournament.prize_pool %}<p style="font-size:28px;font-weight:800;color:var(--primary);font-family:'Space Grotesk',sans-serif;">₹{{ tournament.prize_pool|floatformat:0|intcomma }}</p><p style="color:var(--text-muted);font-size:13px;">Total Prize Pool</p>{% endif %}
+    {% if tournament.prize_distribution %}<div style="margin-top:16px;line-height:1.8;white-space:pre-line;">{{ tournament.prize_distribution }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if sponsors %}
+  <div class="lsl-card" style="padding:28px;">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:14px;">Sponsors</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      {% for s in sponsors %}<span class="lsl-badge lsl-badge-gray" style="padding:8px 14px;font-size:13px;">{{ s.name }}</span>{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<aside>
+  <div class="lsl-card" style="padding:24px;position:sticky;top:88px;">
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;color:{% if tournament.entry_fee == 0 %}#16A34A{% else %}var(--text){% endif %};">{% if tournament.entry_fee == 0 %}FREE{% else %}₹{{ tournament.entry_fee|floatformat:0|intcomma }}{% endif %}</div>
+      <p style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.18em;margin-top:4px;">Entry Fee</p>
+    </div>
+
+    {% if user.is_authenticated %}
+      {% if is_registered %}
+        <div class="lsl-badge lsl-badge-green" style="display:block;text-align:center;padding:12px;font-size:13px;">✓ You're registered for this tournament</div>
+      {% elif tournament.is_registration_open %}
+        <a href="/tournaments/{{ tournament.slug }}/register/" class="btn btn-red btn-block btn-lg"><i class="fas fa-plus-circle"></i> Register Now</a>
+      {% else %}
+        <div class="lsl-badge lsl-badge-gray" style="display:block;text-align:center;padding:12px;">Registration Closed</div>
+      {% endif %}
+    {% else %}
+      <a href="/login/?next=/tournaments/{{ tournament.slug }}/" class="btn btn-red btn-block btn-lg">Login to Register</a>
+    {% endif %}
+
+    <div style="margin-top:24px;border-top:1px solid var(--border);padding-top:20px;">
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;">
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Sport</span><strong>{{ tournament.get_sport_display }}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Category</span><strong>{{ tournament.get_category_display }}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Format</span><strong>{{ tournament.get_format_display }}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Level</span><strong>{{ tournament.get_level_display }}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Slots</span><strong>{{ tournament.registered_count }}/{{ tournament.max_players }}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Reg. closes</span><strong>{{ tournament.registration_end|date:"d M Y" }}</strong></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+</div>
+</section>
+
+<style>@media(max-width:900px){.tournament-layout{grid-template-columns:1fr!important;}}</style>
+{% endblock %}

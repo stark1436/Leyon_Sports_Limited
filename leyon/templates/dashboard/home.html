@@ -1,0 +1,125 @@
+{% extends "dashboard/base.html" %}
+{% load humanize %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+{% block topbar_actions %}
+  <a href="/dashboard/tournaments/new/" class="btn btn-red btn-sm"><i class="fas fa-plus"></i> New Tournament</a>
+{% endblock %}
+
+{% block content %}
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Revenue</div>
+    <div class="kpi-value">₹{{ kpis.revenue|floatformat:0|intcomma }}</div>
+    <div class="kpi-change {% if kpis.revenue_change > 0 %}up{% else %}down{% endif %}">
+      <i class="fas fa-arrow-{% if kpis.revenue_change > 0 %}up{% else %}down{% endif %}"></i>
+      {{ kpis.revenue_change }}% vs prev 30 days
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Players</div>
+    <div class="kpi-value">{{ kpis.players|intcomma }}</div>
+    <div class="kpi-change up"><i class="fas fa-plus-circle"></i> +{{ kpis.new_players_30 }} this month</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Active Tournaments</div>
+    <div class="kpi-value">{{ kpis.active_tournaments }}</div>
+    <div class="kpi-change"><i class="fas fa-circle text-red"></i> {{ kpis.live_matches }} live now</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Pending Approvals</div>
+    <div class="kpi-value">{{ kpis.pending_registrations }}</div>
+    <div class="kpi-change"><a href="/dashboard/registrations/" class="text-red">Review →</a></div>
+  </div>
+</div>
+
+<div class="chart-grid">
+  <div class="dash-card">
+    <div class="dash-card-title">Revenue Trend (Last 30 Days)<i class="fas fa-chart-line text-muted"></i></div>
+    <div class="chart-wrap"><canvas id="chRevenue"></canvas></div>
+  </div>
+  <div class="dash-card">
+    <div class="dash-card-title">Sport Popularity<i class="fas fa-chart-pie text-muted"></i></div>
+    <div class="chart-wrap"><canvas id="chSports"></canvas></div>
+  </div>
+</div>
+
+<div class="chart-grid">
+  <div class="dash-card">
+    <div class="dash-card-title">Player Growth (12 Months)<i class="fas fa-users text-muted"></i></div>
+    <div class="chart-wrap"><canvas id="chPlayers"></canvas></div>
+  </div>
+  <div class="dash-card">
+    <div class="dash-card-title">Recent Registrations</div>
+    <table class="dash-table">
+      <thead><tr><th>Player</th><th>Tournament</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for r in recent_registrations %}
+        <tr>
+          <td>{{ r.player.full_name }}</td>
+          <td>{{ r.tournament.title|truncatechars:30 }}</td>
+          <td><span class="badge badge-{% if r.status == 'paid' %}success{% elif r.status == 'pending' %}warning{% else %}gray{% endif %}">{{ r.get_status_display }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3" class="empty">No registrations yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="dash-card">
+  <div class="dash-card-title">Recent Payments<a href="/dashboard/payments/" class="text-sm text-red">View All →</a></div>
+  <table class="dash-table">
+    <thead><tr><th>Txn ID</th><th>Player</th><th>Tournament</th><th>Amount</th><th>WA</th><th>Date</th></tr></thead>
+    <tbody>
+      {% for p in recent_payments %}
+      <tr>
+        <td class="text-xs" style="font-family:monospace">{{ p.transaction_id }}</td>
+        <td>{{ p.player.full_name|truncatechars:20 }}</td>
+        <td>{{ p.tournament.title|truncatechars:25 }}</td>
+        <td class="fw-700">₹{{ p.amount|floatformat:0|intcomma }}</td>
+        <td>{% if p.whatsapp_sent %}<span class="badge badge-success">✓</span>{% else %}<span class="badge badge-gray">—</span>{% endif %}</td>
+        <td class="text-xs text-muted">{{ p.completed_at|date:"d M H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="empty">No payments yet</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const RED='#E11822',BLACK='#0D0D0D';
+Chart.defaults.font.family='Inter';
+Chart.defaults.font.size=11;
+Chart.defaults.color='#6B7280';
+
+fetch('/dashboard/api/analytics/revenue/').then(r=>r.json()).then(d=>{
+  new Chart(document.getElementById('chRevenue'),{
+    type:'line',
+    data:{labels:d.labels,datasets:[{label:'Revenue',data:d.datasets[0].data,borderColor:RED,backgroundColor:'rgba(225,24,34,.1)',fill:true,tension:0.3,borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'₹'+v.toLocaleString()}}}}
+  });
+});
+
+fetch('/dashboard/api/analytics/sport/').then(r=>r.json()).then(d=>{
+  new Chart(document.getElementById('chSports'),{
+    type:'doughnut',
+    data:{labels:d.labels,datasets:[{data:d.data,backgroundColor:['#E11822','#0D0D0D','#FF6B00','#16A34A','#2563EB','#9333EA','#F59E0B','#06B6D4','#EC4899','#84CC16']}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:10}}}}
+  });
+});
+
+fetch('/dashboard/api/analytics/player-growth/').then(r=>r.json()).then(d=>{
+  new Chart(document.getElementById('chPlayers'),{
+    type:'bar',
+    data:{labels:d.labels,datasets:[{label:'New Players',data:d.data,backgroundColor:RED,borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+  });
+});
+</script>
+{% endblock %}

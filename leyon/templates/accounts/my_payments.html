@@ -1,0 +1,23 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">MY ACCOUNT</div><h1>Payment History</h1></div></div>
+<section class="lsl-section"><div style="max-width:1000px;margin:0 auto;">
+<div class="lsl-card" style="overflow:hidden;">
+<table class="lsl-rank-table">
+<thead><tr><th>Transaction ID</th><th>Tournament</th><th>Amount</th><th>Status</th><th>Date</th><th></th></tr></thead>
+<tbody>
+{% for p in payments %}
+<tr>
+  <td style="font-family:monospace;font-size:12px;">{{ p.transaction_id }}</td>
+  <td>{{ p.tournament.title|default:"—" }}</td>
+  <td><strong>₹{{ p.amount }}</strong></td>
+  <td><span class="lsl-badge {% if p.status == 'success' %}lsl-badge-green{% else %}lsl-badge-gray{% endif %}">{{ p.get_status_display }}</span></td>
+  <td>{{ p.initiated_at|date:"d M Y" }}</td>
+  <td>{% if p.status == 'success' %}<a href="/payments/receipt/{{ p.transaction_id }}/" style="color:var(--primary);font-weight:600;">View Receipt</a>{% endif %}</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted);">No payments yet.</td></tr>
+{% endfor %}
+</tbody></table></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="{{ theme.primary }}">
+<title>{% block title %}{{ BRAND_NAME }} — {{ BRAND_TAGLINE }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site.meta_description|default:'Leyon Sports Limited - Multi-sport tournament management platform' }}{% endblock %}">
+<meta name="keywords" content="{{ site.meta_keywords|default:'sports tournaments, leyon sports, chennai sports' }}">
+<meta property="og:title" content="{{ BRAND_NAME }}">
+<meta property="og:description" content="{{ BRAND_TAGLINE }}">
+<meta property="og:type" content="website">
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="{% if site.favicon %}{{ site.favicon.url }}{% else %}data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='{{ theme.primary|urlencode }}'/><text x='50' y='68' font-family='Arial' font-size='60' font-weight='900' text-anchor='middle' fill='white'>L</text></svg>{% endif %}" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+<style>
+:root {
+  --primary: {{ theme.primary }};
+  --primary-dark: {{ theme.primary_dark }};
+  --primary-light: {{ theme.primary_light }};
+  --secondary: {{ theme.secondary }};
+  --secondary-dark: {{ theme.secondary_dark }};
+  --accent: {{ theme.accent }};
+  --text-on-primary: {{ theme.text_on_primary }};
+  --text-on-secondary: {{ theme.text_on_secondary }};
+  --surface: {{ theme.surface }};
+  --surface-alt: {{ theme.surface_alt }};
+  --surface-dark: {{ theme.surface_dark }};
+  --text: {{ theme.text }};
+  --text-muted: {{ theme.text_muted }};
+  --border: {{ theme.border }};
+  --navbar-bg: {{ theme.navbar_bg }};
+  --navbar-text: {{ theme.navbar_text }};
+  --footer-bg: {{ theme.footer_bg }};
+  --gradient: {{ theme.gradient }};
+}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+{% if messages %}
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  {% for m in messages %}toast({{ m|escapejs|safe|stringformat:"'%s'" }}, '{% if m.tags == "error" %}error{% elif m.tags == "success" %}success{% else %}info{% endif %}');{% endfor %}
+});
+</script>
+{% endif %}
+
+<nav class="lsl-nav">
+  <div class="lsl-nav-inner">
+    <a href="/" class="lsl-brand">
+      <div>
+        <div class="lsl-brand-mark"><span class="ley">LEY</span><span class="on">ON</span></div>
+        <div class="lsl-brand-sub">SPORTS LIMITED</div>
+      </div>
+    </a>
+
+    <div class="lsl-nav-links" id="navLinks">
+      <a href="/" class="lsl-nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+      <a href="/tournaments/" class="lsl-nav-link {% if '/tournaments' in request.path %}active{% endif %}">Tournaments</a>
+      <a href="/rankings/" class="lsl-nav-link {% if '/rankings' in request.path %}active{% endif %}">Rankings</a>
+      <a href="/academies/" class="lsl-nav-link {% if '/academies' in request.path %}active{% endif %}">Academies</a>
+      <a href="/clash/" class="lsl-nav-link {% if '/clash' in request.path %}active{% endif %}">Leyon Clash</a>
+      <a href="/live/" class="lsl-nav-link {% if '/live' in request.path %}active{% endif %}"><i class="fas fa-circle" style="color:#E11822;font-size:8px;animation:pulse 1.5s infinite"></i> Live</a>
+      <a href="/gallery/" class="lsl-nav-link {% if '/gallery' in request.path %}active{% endif %}">Gallery</a>
+      <a href="/about/" class="lsl-nav-link">About</a>
+      <a href="/contact/" class="lsl-nav-link">Contact</a>
+    </div>
+
+    <div class="lsl-nav-actions">
+      {% if user.is_authenticated %}
+        {% if user.is_admin or user.is_organizer %}<a href="/dashboard/" class="lsl-btn-primary"><i class="fas fa-tachometer-alt"></i> Dashboard</a>{% else %}<a href="/profile/" class="lsl-btn-ghost"><i class="fas fa-user"></i> {{ user.display_name|truncatechars:14 }}</a>{% endif %}
+        <a href="/logout/" class="lsl-btn-primary" style="padding:9px 14px;"><i class="fas fa-sign-out-alt"></i></a>
+      {% else %}
+        <a href="/login/" class="lsl-btn-ghost">Login</a>
+        <a href="/register/" class="lsl-btn-primary">Join Free</a>
+      {% endif %}
+      <button class="lsl-hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="lsl-footer">
+  <div class="lsl-footer-inner">
+    <div class="lsl-footer-grid">
+      <div>
+        <div class="lsl-brand-mark"><span class="ley" style="color:#fff;">LEY</span><span class="on">ON</span></div>
+        <div class="lsl-brand-sub" style="opacity:.5;">SPORTS LIMITED</div>
+        <p class="lsl-footer-about">{{ site.footer_about|default:"India's premier multi-sport tournament management platform. PLAY HARD. WE HANDLE THE REST." }}</p>
+        <div class="lsl-footer-social">
+          {% if site.facebook_url %}<a href="{{ site.facebook_url }}" class="lsl-social-btn"><i class="fab fa-facebook-f"></i></a>{% endif %}
+          {% if site.instagram_url %}<a href="{{ site.instagram_url }}" class="lsl-social-btn"><i class="fab fa-instagram"></i></a>{% endif %}
+          {% if site.twitter_url %}<a href="{{ site.twitter_url }}" class="lsl-social-btn"><i class="fab fa-twitter"></i></a>{% endif %}
+          {% if site.youtube_url %}<a href="{{ site.youtube_url }}" class="lsl-social-btn"><i class="fab fa-youtube"></i></a>{% endif %}
+          {% if site.linkedin_url %}<a href="{{ site.linkedin_url }}" class="lsl-social-btn"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+        </div>
+      </div>
+      <div>
+        <h4 class="lsl-footer-heading">Quick Links</h4>
+        <div class="lsl-footer-links">
+          <a href="/tournaments/" class="lsl-footer-link">Tournaments</a>
+          <a href="/rankings/" class="lsl-footer-link">Rankings</a>
+          <a href="/academies/" class="lsl-footer-link">Academies</a>
+          <a href="/clash/" class="lsl-footer-link">Leyon Clash</a>
+          <a href="/gallery/" class="lsl-footer-link">Gallery</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="lsl-footer-heading">Company</h4>
+        <div class="lsl-footer-links">
+          <a href="/about/" class="lsl-footer-link">About Us</a>
+          <a href="/contact/" class="lsl-footer-link">Contact</a>
+          <a href="/faq/" class="lsl-footer-link">FAQ</a>
+          <a href="/careers/" class="lsl-footer-link">Careers</a>
+          <a href="/partner-with-us/" class="lsl-footer-link">Partner With Us</a>
+          <a href="/sponsorship/" class="lsl-footer-link">Sponsorship</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="lsl-footer-heading">Contact</h4>
+        <div class="lsl-footer-links">
+          <a href="mailto:{{ site.contact_email|default:'info@leyonsports.in' }}" class="lsl-footer-link"><i class="fas fa-envelope" style="margin-right:6px;color:var(--primary);"></i>{{ site.contact_email|default:"info@leyonsports.in" }}</a>
+          <a href="tel:{{ site.contact_phone|default:'+919876543210' }}" class="lsl-footer-link"><i class="fas fa-phone" style="margin-right:6px;color:var(--primary);"></i>{{ site.contact_phone|default:"+91 98765 43210" }}</a>
+          <span class="lsl-footer-link"><i class="fas fa-map-marker-alt" style="margin-right:6px;color:var(--primary);"></i>{{ site.address|default:"Chennai, Tamil Nadu" }}</span>
+        </div>
+        <h4 class="lsl-footer-heading" style="margin-top:24px;">Legal</h4>
+        <div class="lsl-footer-links">
+          <a href="/terms/" class="lsl-footer-link">Terms</a>
+          <a href="/privacy/" class="lsl-footer-link">Privacy</a>
+          <a href="/refund/" class="lsl-footer-link">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="lsl-footer-bottom">
+      <p>{{ site.footer_copyright|default:"© 2025 Leyon Sports Limited. All rights reserved." }}</p>
+      <p class="tagline" style="color:var(--primary);">{{ BRAND_TAGLINE }}</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/{{ site.whatsapp_number|default:'919876543210'|cut:'+' }}" target="_blank" class="lsl-wa-btn" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

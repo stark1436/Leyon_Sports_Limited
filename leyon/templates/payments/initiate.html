@@ -1,0 +1,15 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">PAYMENT</div><h1>Complete Your Payment</h1></div></div>
+<section class="lsl-section"><div style="max-width:540px;margin:0 auto;">
+<div class="lsl-card" style="padding:32px;text-align:center;">
+<div style="font-family:'Space Grotesk',sans-serif;font-size:14px;color:var(--text-muted);margin-bottom:8px;">{{ tournament.title }}</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;color:var(--primary);margin-bottom:8px;">₹{{ payment.amount }}</div>
+<p style="font-size:13px;color:var(--text-muted);margin-bottom:24px;">Reference: {{ payment.transaction_id }}</p>
+<div style="background:rgba(225,24,34,.05);border:1px solid rgba(225,24,34,.2);border-radius:10px;padding:16px;margin-bottom:24px;text-align:left;">
+<p style="font-size:13px;color:var(--text-muted);"><strong style="color:var(--text);">Note:</strong> Razorpay integration requires API keys configured in admin. For development, use the demo confirm button below.</p>
+</div>
+<a href="/payments/mock-confirm/{{ payment.transaction_id }}/" class="btn btn-red btn-lg btn-block"><i class="fas fa-check-circle"></i> Confirm Payment (Demo Mode)</a>
+</div>
+</div></section>
+{% endblock %}

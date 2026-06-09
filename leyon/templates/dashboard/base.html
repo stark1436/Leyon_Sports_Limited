@@ -1,0 +1,160 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Dashboard{% endblock %} — Leyon Sports Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',-apple-system,sans-serif;background:#F9FAFB;color:#0D0D0D;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+.dash-wrap{display:flex;min-height:100vh}
+.dash-sidebar{width:240px;background:#0D0D0D;color:#fff;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
+.dash-sidebar::-webkit-scrollbar{width:5px}
+.dash-sidebar::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+.sidebar-brand{padding:22px 20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
+.sidebar-brand .mark{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1}
+.sidebar-brand .mark .on{color:#E11822}
+.sidebar-brand .sub{font-size:9px;letter-spacing:2px;opacity:.5;margin-top:3px;font-weight:600}
+.sidebar-section{padding:18px 14px 4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.4)}
+.sidebar-link{display:flex;align-items:center;gap:12px;padding:10px 18px;color:rgba(255,255,255,.75);font-size:13.5px;font-weight:500;border-left:3px solid transparent;transition:all .15s}
+.sidebar-link:hover{background:rgba(255,255,255,.05);color:#fff}
+.sidebar-link.active{background:rgba(225,24,34,.15);color:#fff;border-left-color:#E11822}
+.sidebar-link i{width:18px;text-align:center;font-size:14px}
+.dash-main{flex:1;margin-left:240px;min-height:100vh;display:flex;flex-direction:column}
+.dash-topbar{background:#fff;border-bottom:1px solid #E5E7EB;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:50}
+.dash-topbar-title{font-size:18px;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.dash-topbar-actions{display:flex;align-items:center;gap:10px}
+.dash-content{padding:24px 28px;flex:1}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi-card{background:#fff;border-radius:12px;padding:20px;border:1px solid #E5E7EB;border-top:3px solid #E11822}
+.kpi-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#6B7280;margin-bottom:8px}
+.kpi-value{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:#0D0D0D;line-height:1}
+.kpi-change{font-size:11.5px;margin-top:6px;display:flex;align-items:center;gap:4px}
+.kpi-change.up{color:#16A34A}
+.kpi-change.down{color:#E11822}
+.dash-card{background:#fff;border-radius:12px;border:1px solid #E5E7EB;padding:20px;margin-bottom:16px}
+.dash-card-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dash-table{width:100%;border-collapse:collapse;font-size:13px}
+.dash-table th{text-align:left;padding:10px 12px;background:#F9FAFB;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6B7280;border-bottom:2px solid #E11822}
+.dash-table td{padding:10px 12px;border-bottom:1px solid #E5E7EB;vertical-align:middle}
+.dash-table tr:hover td{background:#FEF2F2}
+.dash-table .actions{display:flex;gap:6px}
+.badge{display:inline-block;padding:3px 10px;border-radius:100px;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.badge-success{background:#DCFCE7;color:#15803D}
+.badge-danger{background:#FEE2E2;color:#B91C1C}
+.badge-warning{background:#FEF3C7;color:#92400E}
+.badge-info{background:#DBEAFE;color:#1E40AF}
+.badge-gray{background:#F3F4F6;color:#6B7280}
+.badge-red{background:#FEE2E4;color:#E11822}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;text-decoration:none;line-height:1}
+.btn-red{background:#E11822;color:#fff}
+.btn-red:hover{background:#A30E16}
+.btn-black{background:#0D0D0D;color:#fff}
+.btn-black:hover{background:#000}
+.btn-outline{background:#fff;color:#0D0D0D;border:1px solid #E5E7EB}
+.btn-outline:hover{border-color:#E11822;color:#E11822}
+.btn-sm{padding:5px 10px;font-size:11.5px}
+.btn-success{background:#16A34A;color:#fff}
+.btn-danger{background:#DC2626;color:#fff}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+.form-row.single{grid-template-columns:1fr}
+.form-row.triple{grid-template-columns:1fr 1fr 1fr}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 12px;border:1.5px solid #E5E7EB;border-radius:8px;font-size:13.5px;color:#0D0D0D;background:#fff;outline:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:#E11822;box-shadow:0 0 0 3px rgba(225,24,34,.1)}
+.form-textarea{min-height:80px;resize:vertical;font-family:inherit}
+.form-help{font-size:11.5px;color:#6B7280;margin-top:4px}
+.form-check{display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}
+.msg{padding:12px 16px;border-radius:8px;margin-bottom:14px;font-size:13.5px}
+.msg-success{background:#DCFCE7;color:#15803D;border-left:4px solid #16A34A}
+.msg-error{background:#FEE2E2;color:#991B1B;border-left:4px solid #DC2626}
+.msg-warning{background:#FEF3C7;color:#92400E;border-left:4px solid #D97706}
+.msg-info{background:#DBEAFE;color:#1E40AF;border-left:4px solid #2563EB}
+.empty{text-align:center;padding:60px 20px;color:#6B7280}
+.empty i{font-size:48px;opacity:.3;margin-bottom:14px;display:block}
+.chart-wrap{position:relative;height:280px;margin-top:8px}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.dot.green{background:#16A34A}
+.dot.red{background:#E11822}
+.dot.gray{background:#9CA3AF}
+.dot.live{background:#E11822;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hamburger{display:none;width:36px;height:36px;border:none;background:#F3F4F6;border-radius:8px;align-items:center;justify-content:center;color:#0D0D0D;cursor:pointer}
+.flex{display:flex}.gap-2{gap:8px}.gap-3{gap:12px}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.mt-2{margin-top:8px}.mt-3{margin-top:14px}.mt-4{margin-top:20px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:14px}
+.text-muted{color:#6B7280}.text-red{color:#E11822}.text-sm{font-size:12.5px}.text-xs{font-size:11.5px}.fw-700{font-weight:700}
+@media(max-width:1024px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.form-row,.form-row.triple{grid-template-columns:1fr}.chart-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.dash-sidebar{transform:translateX(-100%);transition:transform .3s}.dash-sidebar.open{transform:translateX(0)}.dash-main{margin-left:0}.hamburger{display:flex}.kpi-grid{grid-template-columns:1fr 1fr}.dash-content{padding:16px}}
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<div class="dash-wrap">
+
+<aside class="dash-sidebar" id="sidebar">
+  <a href="/" class="sidebar-brand">
+    <div>
+      <div class="mark">LEY<span class="on">ON</span></div>
+      <div class="sub">SPORTS · ADMIN</div>
+    </div>
+  </a>
+  <div class="sidebar-section">Overview</div>
+  <a href="/dashboard/" class="sidebar-link {% if request.path == '/dashboard/' %}active{% endif %}"><i class="fas fa-chart-pie"></i> Dashboard</a>
+  <a href="/dashboard/analytics/" class="sidebar-link {% if 'analytics' in request.path %}active{% endif %}"><i class="fas fa-chart-line"></i> Analytics</a>
+  <div class="sidebar-section">Manage</div>
+  <a href="/dashboard/tournaments/" class="sidebar-link {% if '/tournaments' in request.path %}active{% endif %}"><i class="fas fa-trophy"></i> Tournaments</a>
+  <a href="/dashboard/players/" class="sidebar-link {% if '/players' in request.path %}active{% endif %}"><i class="fas fa-users"></i> Players</a>
+  <a href="/dashboard/registrations/" class="sidebar-link {% if '/registrations' in request.path %}active{% endif %}"><i class="fas fa-clipboard-list"></i> Registrations</a>
+  <a href="/dashboard/payments/" class="sidebar-link {% if '/payments' in request.path %}active{% endif %}"><i class="fas fa-credit-card"></i> Payments</a>
+  <a href="/dashboard/live/" class="sidebar-link {% if '/live' in request.path %}active{% endif %}"><i class="fas fa-circle text-red"></i> Live Scores</a>
+  <div class="sidebar-section">Content</div>
+  <a href="/dashboard/hero/" class="sidebar-link {% if '/hero' in request.path %}active{% endif %}"><i class="fas fa-video"></i> Hero Media</a>
+  <a href="/admin/content/galleryitem/" class="sidebar-link"><i class="fas fa-images"></i> Gallery</a>
+  <a href="/admin/content/page/" class="sidebar-link"><i class="fas fa-file-alt"></i> Pages & FAQs</a>
+  <div class="sidebar-section">Setup</div>
+  <a href="/dashboard/exports/" class="sidebar-link {% if '/exports' in request.path %}active{% endif %}"><i class="fas fa-download"></i> Exports</a>
+  <a href="/dashboard/integrations/" class="sidebar-link {% if '/integrations' in request.path %}active{% endif %}"><i class="fas fa-plug"></i> Integrations</a>
+  <a href="/dashboard/settings/" class="sidebar-link {% if '/settings' in request.path %}active{% endif %}"><i class="fas fa-cog"></i> Settings & Theme</a>
+  <div class="sidebar-section">Other</div>
+  <a href="/admin/" class="sidebar-link"><i class="fas fa-database"></i> Django Admin</a>
+  <a href="/" class="sidebar-link"><i class="fas fa-external-link-alt"></i> Public Site</a>
+  <a href="/logout/" class="sidebar-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</aside>
+
+<main class="dash-main">
+  <div class="dash-topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h1 class="dash-topbar-title">{% block page_title %}Dashboard{% endblock %}</h1>
+    </div>
+    <div class="dash-topbar-actions">
+      {% block topbar_actions %}{% endblock %}
+      <span class="text-sm text-muted">{{ user.email|default:user.phone }}</span>
+    </div>
+  </div>
+  <div class="dash-content">
+    {% if messages %}
+      {% for m in messages %}
+        <div class="msg msg-{% if m.tags == 'error' %}error{% elif m.tags == 'success' %}success{% elif m.tags == 'warning' %}warning{% else %}info{% endif %}">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

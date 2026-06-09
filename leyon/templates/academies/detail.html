@@ -1,0 +1,14 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">PARTNER</div><h1>{{ academy.name }}</h1><p>{{ academy.address }}, {{ academy.city }}</p></div></div>
+<section class="lsl-section"><div style="max-width:900px;margin:0 auto;">
+<div class="lsl-card" style="padding:32px;">
+{% if academy.banner %}<img src="{{ academy.banner.url }}" alt="{{ academy.name }}" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-bottom:20px;">{% endif %}
+{% if academy.description %}<p style="line-height:1.7;margin-bottom:20px;">{{ academy.description }}</p>{% endif %}
+<div class="lsl-grid-2">
+<div><h3 style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;">Contact</h3><p style="font-size:14px;line-height:1.7;">{{ academy.owner_name }}<br><a href="tel:{{ academy.owner_phone }}">{{ academy.owner_phone }}</a><br><a href="mailto:{{ academy.owner_email }}">{{ academy.owner_email }}</a></p></div>
+<div><h3 style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;">Facilities</h3><p style="font-size:14px;line-height:1.7;white-space:pre-line;">{{ academy.facilities|default:"—" }}</p></div>
+</div>
+</div>
+</div></section>
+{% endblock %}

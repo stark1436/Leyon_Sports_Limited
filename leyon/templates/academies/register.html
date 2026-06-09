@@ -1,0 +1,32 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">PARTNER PROGRAM</div><h1>Register Your Academy or Venue</h1><p>Join our network of premium sports partners.</p></div></div>
+<section class="lsl-section"><div style="max-width:780px;margin:0 auto;">
+<form method="POST" enctype="multipart/form-data" class="lsl-card" style="padding:36px;">
+{% csrf_token %}
+<div class="lsl-grid-2">
+<div class="lsl-form-group"><label class="lsl-form-label">Academy/Venue Name *</label><input type="text" name="name" required class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Owner Name *</label><input type="text" name="owner_name" required class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Phone *</label><input type="tel" name="owner_phone" required class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Email *</label><input type="email" name="owner_email" required class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">WhatsApp</label><input type="tel" name="whatsapp_number" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Capacity</label><input type="number" name="capacity" class="lsl-form-input"></div>
+<div class="lsl-form-group" style="grid-column:span 2;"><label class="lsl-form-label">Address *</label><input type="text" name="address" required class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">City *</label><input type="text" name="city" required class="lsl-form-input" value="Chennai"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">State *</label><input type="text" name="state" required class="lsl-form-input" value="Tamil Nadu"></div>
+</div>
+<div class="lsl-form-group"><label class="lsl-form-label">Sports Available</label>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--surface-alt);border-radius:10px;">
+{% for k, n in sports %}<label style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;background:#fff;border-radius:100px;font-size:13px;cursor:pointer;border:1px solid var(--border);"><input type="checkbox" name="sports_offered" value="{{ k }}"> {{ n }}</label>{% endfor %}
+</div></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Facilities Description</label><textarea name="facilities" class="lsl-form-textarea" rows="3"></textarea></div>
+<div class="lsl-form-group"><label class="lsl-form-label">About Your Academy</label><textarea name="description" class="lsl-form-textarea" rows="4"></textarea></div>
+<div class="lsl-grid-2">
+<div class="lsl-form-group"><label class="lsl-form-label">Logo</label><input type="file" name="logo" accept="image/*" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Banner</label><input type="file" name="banner" accept="image/*" class="lsl-form-input"></div>
+</div>
+<button type="submit" class="btn btn-red btn-lg btn-block">Submit Registration</button>
+<p style="text-align:center;margin-top:14px;font-size:12.5px;color:var(--text-muted);">Our team will review and contact you within 24-48 hours.</p>
+</form>
+</div></section>
+{% endblock %}

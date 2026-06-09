@@ -1,0 +1,40 @@
+{% extends "dashboard/base.html" %}
+{% load humanize %}
+{% block page_title %}{{ player.full_name }}{% endblock %}
+{% block content %}
+<div class="dash-card">
+<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+<div style="width:120px;height:120px;border-radius:12px;overflow:hidden;background:#F3F4F6;flex-shrink:0">
+{% if player.profile_photo %}<img src="{{ player.profile_photo.url }}" style="width:100%;height:100%;object-fit:cover">{% else %}<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#E11822">{{ player.full_name|first|upper }}</div>{% endif %}
+</div>
+<div style="flex:1;min-width:200px">
+<h2 style="font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700">{{ player.full_name }}</h2>
+<div class="text-sm text-muted mt-2">{{ player.player_id }} · {{ player.city }}, {{ player.state }}</div>
+<div class="flex gap-2 mt-2">
+<span class="badge badge-red">{{ player.get_primary_sport_display|default:"—" }}</span>
+<span class="badge badge-gray">{{ player.get_experience_level_display }}</span>
+{% if player.gender %}<span class="badge badge-info">{{ player.get_gender_display }}</span>{% endif %}
+</div>
+</div>
+<a href="/players/{{ player.player_id }}/" target="_blank" class="btn btn-outline btn-sm">Public Profile</a>
+</div>
+</div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">Matches</div><div class="kpi-value">{{ player.total_matches }}</div></div>
+<div class="kpi-card"><div class="kpi-label">Wins</div><div class="kpi-value" style="color:#16A34A">{{ player.wins }}</div></div>
+<div class="kpi-card"><div class="kpi-label">Win Rate</div><div class="kpi-value">{{ player.win_percentage }}%</div></div>
+<div class="kpi-card"><div class="kpi-label">Ranking Points</div><div class="kpi-value" style="color:#E11822">{{ player.ranking_points|floatformat:0 }}</div></div>
+</div>
+<div class="dash-card">
+<div class="dash-card-title">Contact & Personal</div>
+<table class="dash-table">
+<tr><td>Email</td><td>{{ player.user.email|default:"—" }}</td></tr>
+<tr><td>Mobile</td><td>{{ player.mobile_number|default:"—" }}</td></tr>
+<tr><td>WhatsApp</td><td>{{ player.whatsapp_number|default:"—" }}</td></tr>
+<tr><td>Age</td><td>{{ player.age|default:"—" }}</td></tr>
+<tr><td>Date of Birth</td><td>{{ player.date_of_birth|default:"—" }}</td></tr>
+<tr><td>Emergency Contact</td><td>{{ player.emergency_contact_name }} ({{ player.emergency_contact_phone }})</td></tr>
+<tr><td>Academy</td><td>{{ player.academy_name|default:"—" }}</td></tr>
+</table>
+</div>
+{% endblock %}
