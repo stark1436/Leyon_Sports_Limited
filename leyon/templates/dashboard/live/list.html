@@ -1,0 +1,23 @@
+{% extends "dashboard/base.html" %}
+{% block page_title %}Live Scores{% endblock %}
+{% block content %}
+<div class="dash-card">
+<table class="dash-table">
+<thead><tr><th>Tournament</th><th>Match</th><th>Players</th><th>Score</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+{% for m in matches %}
+<tr>
+<td>{{ m.tournament.title|truncatechars:30 }}</td>
+<td>{{ m.round_name|default:"Round" }} #{{ m.match_number }}</td>
+<td>{{ m.player1.full_name|default:"TBD" }} vs {{ m.player2.full_name|default:"TBD" }}</td>
+<td class="fw-700">{{ m.score_player1|default:"–" }} : {{ m.score_player2|default:"–" }}</td>
+<td>{% if m.status == 'live' %}<span class="badge badge-danger"><span class="dot live"></span>LIVE</span>{% else %}<span class="badge badge-gray">{{ m.get_status_display }}</span>{% endif %}</td>
+<td><a href="/dashboard/live/{{ m.id }}/" class="btn btn-red btn-sm">Manage</a></td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="empty"><i class="fas fa-circle"></i><p>No scheduled or live matches. Create matches from a tournament page.</p></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

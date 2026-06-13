@@ -1,0 +1,68 @@
+{% extends "base/base.html" %}
+{% block title %}Rankings — {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<div class="lsl-page-head">
+  <div class="lsl-page-head-inner">
+    <div class="crumb">LEADERBOARD</div>
+    <h1>Player Rankings</h1>
+    <p>Sport-wise rankings updated in real-time. Compete and climb the ladder.</p>
+  </div>
+</div>
+<section class="lsl-section" style="padding:32px 20px;">
+<div style="max-width:1200px;margin:0 auto;">
+
+<form method="GET" class="lsl-filter-bar">
+  <select name="sport" class="lsl-form-select" style="min-width:160px;padding:8px 12px;">
+    <option value="">All Sports</option>
+    {% for k, n in sports %}<option value="{{ k }}" {% if filters.sport == k %}selected{% endif %}>{{ n }}</option>{% endfor %}
+  </select>
+  <input type="text" name="city" placeholder="City" value="{{ filters.city }}" class="lsl-form-input" style="padding:8px 12px;width:160px;">
+  <select name="gender" class="lsl-form-select" style="padding:8px 12px;width:140px;">
+    <option value="">Any Gender</option>
+    <option value="male" {% if filters.gender == 'male' %}selected{% endif %}>Male</option>
+    <option value="female" {% if filters.gender == 'female' %}selected{% endif %}>Female</option>
+  </select>
+  <select name="age" class="lsl-form-select" style="padding:8px 12px;width:140px;">
+    <option value="">Any Age</option>
+    <option value="youth" {% if filters.age == 'youth' %}selected{% endif %}>Youth (U-18)</option>
+    <option value="senior" {% if filters.age == 'senior' %}selected{% endif %}>Senior (18-34)</option>
+    <option value="veteran" {% if filters.age == 'veteran' %}selected{% endif %}>Veteran (35+)</option>
+  </select>
+  <button type="submit" class="btn btn-red">Filter</button>
+</form>
+
+{% if players %}
+<div class="lsl-card" style="overflow:hidden;">
+<table class="lsl-rank-table">
+  <thead><tr><th style="width:80px;">Rank</th><th>Player</th><th>Sport</th><th>City</th><th>Matches</th><th>Wins</th><th>Win%</th><th>Points</th></tr></thead>
+  <tbody>
+    {% for p in players %}
+    <tr>
+      <td><div class="rank-badge {% if forloop.counter == 1 %}r1{% elif forloop.counter == 2 %}r2{% elif forloop.counter == 3 %}r3{% endif %}">{{ forloop.counter }}</div></td>
+      <td><a href="/players/{{ p.player_id }}/" style="display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;">
+        {% if p.profile_photo %}<img src="{{ p.profile_photo.url }}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;">
+        {% else %}<div style="width:32px;height:32px;border-radius:50%;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--text-muted);">{{ p.full_name|first|upper }}</div>{% endif %}
+        <div><div>{{ p.full_name }}</div><div style="font-size:11px;color:var(--text-muted);font-weight:400;">{{ p.player_id }}</div></div>
+      </a></td>
+      <td>{{ p.get_primary_sport_display|default:"—" }}</td>
+      <td style="color:var(--text-muted);">{{ p.city }}</td>
+      <td>{{ p.total_matches }}</td>
+      <td><span style="color:#16A34A;font-weight:700;">{{ p.wins }}</span></td>
+      <td>{{ p.win_percentage }}%</td>
+      <td><strong style="color:var(--primary);">{{ p.ranking_points|floatformat:0 }}</strong></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div style="text-align:center;padding:80px 20px;color:var(--text-muted);">
+  <i class="fas fa-medal" style="font-size:64px;opacity:.2;margin-bottom:20px;display:block;"></i>
+  <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:8px;color:var(--text);">No rankings yet</h3>
+  <p>Players need at least 1 completed match to appear in rankings.</p>
+</div>
+{% endif %}
+
+</div>
+</section>
+{% endblock %}

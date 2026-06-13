@@ -1,0 +1,39 @@
+{% extends "base/base.html" %}
+{% block title %}Gallery — {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<div class="lsl-page-head">
+  <div class="lsl-page-head-inner">
+    <div class="crumb">MOMENTS</div>
+    <h1>Gallery</h1>
+    <p>Tournament highlights, player portraits, and behind-the-scenes moments.</p>
+  </div>
+</div>
+<section class="lsl-section" style="padding:32px 20px;">
+<div style="max-width:1400px;margin:0 auto;">
+
+<div class="lsl-tab-chips" style="margin-bottom:28px;">
+  <a href="?category=all" class="lsl-tab-chip {% if active_category == 'all' %}active{% endif %}">All</a>
+  {% for k, n in categories %}<a href="?category={{ k }}" class="lsl-tab-chip {% if active_category == k %}active{% endif %}">{{ n }}</a>{% endfor %}
+</div>
+
+{% if items %}
+<div class="lsl-grid-4" style="gap:16px;">
+  {% for item in items %}
+  <div class="lsl-card" style="aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer;">
+    {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;">{% endif %}
+    {% if item.title or item.caption %}
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;">
+      <div style="font-size:13px;font-weight:700;">{{ item.title }}</div>
+      {% if item.caption %}<div style="font-size:11px;opacity:.8;margin-top:2px;">{{ item.caption|truncatechars:60 }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div style="text-align:center;padding:80px 20px;color:var(--text-muted);"><i class="fas fa-images" style="font-size:64px;opacity:.2;margin-bottom:20px;display:block;"></i><p>No photos in this category yet.</p></div>
+{% endif %}
+
+</div>
+</section>
+{% endblock %}

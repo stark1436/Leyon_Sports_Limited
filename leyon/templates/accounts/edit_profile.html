@@ -1,0 +1,33 @@
+{% extends "base/base.html" %}
+{% block title %}Edit Profile — {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">PROFILE</div><h1>Edit Profile</h1></div></div>
+<section class="lsl-section"><div style="max-width:780px;margin:0 auto;">
+<form method="POST" enctype="multipart/form-data" class="lsl-card" style="padding:36px;">
+{% csrf_token %}
+<div class="lsl-grid-2">
+<div class="lsl-form-group"><label class="lsl-form-label">Full Name</label><input type="text" name="full_name" value="{{ profile.full_name }}" class="lsl-form-input" required></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Profile Photo</label><input type="file" name="profile_photo" accept="image/*" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">City</label><input type="text" name="city" value="{{ profile.city }}" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">State</label><input type="text" name="state" value="{{ profile.state }}" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">WhatsApp</label><input type="tel" name="whatsapp_number" value="{{ profile.whatsapp_number }}" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Academy</label><input type="text" name="academy_name" value="{{ profile.academy_name }}" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Experience</label>
+  <select name="experience_level" class="lsl-form-select">
+    <option value="beginner" {% if profile.experience_level == 'beginner' %}selected{% endif %}>Beginner</option>
+    <option value="intermediate" {% if profile.experience_level == 'intermediate' %}selected{% endif %}>Intermediate</option>
+    <option value="advanced" {% if profile.experience_level == 'advanced' %}selected{% endif %}>Advanced</option>
+    <option value="professional" {% if profile.experience_level == 'professional' %}selected{% endif %}>Professional</option>
+  </select>
+</div>
+<div class="lsl-form-group"><label class="lsl-form-label">Primary Sport</label>
+  <select name="primary_sport" class="lsl-form-select">
+    {% for k, n in sports %}<option value="{{ k }}" {% if profile.primary_sport == k %}selected{% endif %}>{{ n }}</option>{% endfor %}
+  </select>
+</div>
+</div>
+<div class="lsl-form-group"><label class="lsl-form-label">Bio</label><textarea name="bio" class="lsl-form-textarea" maxlength="500">{{ profile.bio }}</textarea></div>
+<button type="submit" class="btn btn-red btn-lg btn-block">Save Changes</button>
+</form>
+</div></section>
+{% endblock %}

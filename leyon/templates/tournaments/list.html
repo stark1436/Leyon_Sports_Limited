@@ -1,0 +1,69 @@
+{% extends "base/base.html" %}
+{% load humanize %}
+{% block title %}Tournaments — {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<div class="lsl-page-head">
+  <div class="lsl-page-head-inner">
+    <div class="crumb">COMPETE</div>
+    <h1>Tournaments</h1>
+    <p>Browse upcoming, ongoing, and completed tournaments across 20+ sports.</p>
+  </div>
+</div>
+<section class="lsl-section" style="padding:32px 20px;">
+<div style="max-width:1400px;margin:0 auto;">
+
+<div class="lsl-filter-bar">
+  <div class="lsl-tab-chips">
+    <a href="?status=all" class="lsl-tab-chip {% if status_filter == 'all' %}active{% endif %}">All ({{ counts.all }})</a>
+    <a href="?status=upcoming" class="lsl-tab-chip {% if status_filter == 'upcoming' %}active{% endif %}">Upcoming ({{ counts.upcoming }})</a>
+    <a href="?status=ongoing" class="lsl-tab-chip {% if status_filter == 'ongoing' %}active{% endif %}">Ongoing ({{ counts.ongoing }})</a>
+    <a href="?status=completed" class="lsl-tab-chip {% if status_filter == 'completed' %}active{% endif %}">Completed ({{ counts.completed }})</a>
+  </div>
+  <form method="GET" style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;">
+    <input type="hidden" name="status" value="{{ status_filter }}">
+    <select name="sport" class="lsl-form-select" style="min-width:160px;padding:8px 12px;" onchange="this.form.submit()">
+      <option value="">All Sports</option>
+      {% for k, n in sports %}<option value="{{ k }}" {% if sport_filter == k %}selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+    <input type="search" name="q" placeholder="Search..." value="{{ search }}" class="lsl-form-input" style="padding:8px 12px;width:200px;">
+  </form>
+</div>
+
+{% if tournaments %}
+<div class="lsl-grid-3">
+  {% for t in tournaments %}
+  <a href="/tournaments/{{ t.slug }}/" class="lsl-card">
+    <div class="lsl-card-img">
+      {% if t.banner %}<img src="{{ t.banner.url }}" alt="{{ t.title }}">{% else %}
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:64px;color:rgba(255,255,255,.3);">
+        {% if t.sport == 'cricket' %}🏏{% elif t.sport == 'football' %}⚽{% elif t.sport == 'badminton' %}🏸{% elif t.sport == 'basketball' %}🏀{% elif t.sport == 'tennis' %}🎾{% elif t.sport == 'chess' %}♟️{% elif t.sport == 'volleyball' %}🏐{% else %}🏆{% endif %}
+      </div>{% endif %}
+      <span class="lsl-card-badge">{{ t.get_status_display }}</span>
+    </div>
+    <div class="lsl-card-body">
+      <h3 class="lsl-card-title">{{ t.title }}</h3>
+      <div class="lsl-card-meta">
+        <div class="lsl-card-meta-row"><i class="fas fa-running"></i>{{ t.get_sport_display }} · {{ t.get_level_display }}</div>
+        <div class="lsl-card-meta-row"><i class="fas fa-map-marker-alt"></i>{{ t.venue_name|default:t.city }}</div>
+        <div class="lsl-card-meta-row"><i class="fas fa-calendar"></i>{{ t.start_date|date:"d M" }} — {{ t.end_date|date:"d M Y" }}</div>
+        <div class="lsl-card-meta-row"><i class="fas fa-users"></i>{{ t.registered_count }}/{{ t.max_players }}</div>
+      </div>
+      <div class="lsl-card-foot">
+        <div class="lsl-card-price {% if t.entry_fee == 0 %}free{% endif %}">{% if t.entry_fee == 0 %}FREE{% else %}₹{{ t.entry_fee|floatformat:0|intcomma }}{% endif %}</div>
+        <span class="lsl-badge lsl-badge-red">View →</span>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div style="text-align:center;padding:80px 20px;color:var(--text-muted);">
+  <i class="fas fa-trophy" style="font-size:64px;opacity:.2;margin-bottom:20px;display:block;"></i>
+  <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:8px;color:var(--text);">No tournaments found</h3>
+  <p>Try changing your filters or check back soon.</p>
+</div>
+{% endif %}
+
+</div>
+</section>
+{% endblock %}

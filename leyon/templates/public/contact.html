@@ -1,0 +1,37 @@
+{% extends "base/base.html" %}
+{% block title %}Contact Us — {{ BRAND_NAME }}{% endblock %}
+{% block content %}
+<div class="lsl-page-head">
+  <div class="lsl-page-head-inner">
+    <div class="crumb">GET IN TOUCH</div>
+    <h1>Contact Us</h1>
+    <p>We respond to all messages within 24 hours.</p>
+  </div>
+</div>
+<section class="lsl-section">
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:32px;">
+<div>
+  <div class="lsl-card" style="padding:28px;margin-bottom:20px;">
+    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;margin-bottom:18px;">Reach Us</h3>
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <div style="display:flex;gap:14px;"><div style="width:40px;height:40px;background:rgba(225,24,34,.1);color:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-envelope"></i></div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;">Email</div><a href="mailto:{{ site.contact_email|default:'info@leyonsports.in' }}" style="font-weight:600;">{{ site.contact_email|default:"info@leyonsports.in" }}</a></div></div>
+      <div style="display:flex;gap:14px;"><div style="width:40px;height:40px;background:rgba(225,24,34,.1);color:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-phone"></i></div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;">Phone</div><a href="tel:{{ site.contact_phone|default:'+919876543210' }}" style="font-weight:600;">{{ site.contact_phone|default:"+91 98765 43210" }}</a></div></div>
+      <div style="display:flex;gap:14px;"><div style="width:40px;height:40px;background:rgba(225,24,34,.1);color:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-map-marker-alt"></i></div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;">Address</div><div style="font-weight:600;">{{ site.address|default:"Chennai, Tamil Nadu" }}</div></div></div>
+    </div>
+  </div>
+</div>
+<form method="POST" class="lsl-card" style="padding:32px;">
+  {% csrf_token %}
+  <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:18px;">Send us a Message</h3>
+  <div class="lsl-grid-2">
+    <div class="lsl-form-group"><label class="lsl-form-label">Name *</label><input type="text" name="name" required class="lsl-form-input"></div>
+    <div class="lsl-form-group"><label class="lsl-form-label">Email *</label><input type="email" name="email" required class="lsl-form-input"></div>
+    <div class="lsl-form-group"><label class="lsl-form-label">Phone</label><input type="tel" name="phone" class="lsl-form-input"></div>
+    <div class="lsl-form-group"><label class="lsl-form-label">Subject *</label><input type="text" name="subject" required class="lsl-form-input"></div>
+  </div>
+  <div class="lsl-form-group"><label class="lsl-form-label">Message *</label><textarea name="message" required class="lsl-form-textarea" rows="5"></textarea></div>
+  <button type="submit" class="btn btn-red btn-lg btn-block"><i class="fas fa-paper-plane"></i> Send Message</button>
+</form>
+</div>
+</section>
+{% endblock %}

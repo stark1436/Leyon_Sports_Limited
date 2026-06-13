@@ -1,0 +1,31 @@
+{% extends "dashboard/base.html" %}
+{% block page_title %}Registrations{% endblock %}
+{% block topbar_actions %}
+<a href="/dashboard/exports/registrations/xlsx/" class="btn btn-outline btn-sm"><i class="fas fa-file-excel"></i> Excel</a>
+{% endblock %}
+{% block content %}
+<div class="dash-card">
+<table class="dash-table">
+<thead><tr><th>Reg #</th><th>Player</th><th>Tournament</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+<tbody>
+{% for r in registrations %}
+<tr>
+<td class="text-xs" style="font-family:monospace">{{ r.registration_number }}</td>
+<td class="fw-700">{{ r.player.full_name }}</td>
+<td>{{ r.tournament.title|truncatechars:35 }}</td>
+<td><span class="badge badge-{% if r.status == 'paid' %}success{% elif r.status == 'pending' %}warning{% elif r.status == 'rejected' %}danger{% else %}gray{% endif %}">{{ r.get_status_display }}</span></td>
+<td class="text-xs">{{ r.registered_at|date:"d M Y H:i" }}</td>
+<td class="actions">
+{% if r.status == 'pending' %}
+<form method="POST" action="/dashboard/registrations/{{ r.id }}/approve/" style="display:inline">{% csrf_token %}<button class="btn btn-outline btn-sm">Approve</button></form>
+<form method="POST" action="/dashboard/registrations/{{ r.id }}/mark-paid/" style="display:inline">{% csrf_token %}<button class="btn btn-success btn-sm">Mark Paid</button></form>
+{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="empty">No registrations yet</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

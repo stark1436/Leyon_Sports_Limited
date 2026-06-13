@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Welcome to Leyon Sports</title></head>
+<body style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;background:#fff;color:#0D0D0D;">
+<div style="background:#0D0D0D;color:#fff;padding:30px;text-align:center;border-radius:12px 12px 0 0;">
+<h1 style="font-size:28px;margin:0;letter-spacing:-1px;">LEY<span style="color:#E11822;">ON</span></h1>
+<p style="font-size:11px;letter-spacing:2px;opacity:.6;margin-top:4px;">SPORTS LIMITED</p>
+<p style="color:#E11822;font-weight:700;letter-spacing:2px;margin-top:14px;font-size:11px;">PLAY HARD. WE HANDLE THE REST.</p>
+</div>
+<div style="background:#fff;padding:30px;border:1px solid #E5E7EB;border-top:none;border-radius:0 0 12px 12px;">
+<h2>Welcome, {{ profile.full_name }}! 🎉</h2>
+<p style="line-height:1.7;color:#374151;">Your player registration on Leyon Sports Limited is complete!</p>
+<div style="background:#EEEEEE;padding:20px;border-radius:10px;margin:20px 0;border-left:4px solid #E11822;">
+<p style="margin:0;font-size:13px;color:#6B7280;">Your Player ID:</p>
+<p style="margin:4px 0 0;font-size:22px;font-weight:800;color:#E11822;">{{ profile.player_id }}</p>
+</div>
+<p>Your registration receipt is attached to this email as a PDF.</p>
+<p style="text-align:center;margin:30px 0;"><a href="http://localhost:8000/profile/" style="background:#E11822;color:#fff;padding:14px 32px;text-decoration:none;border-radius:8px;font-weight:700;display:inline-block;">View My Profile</a></p>
+<p style="color:#6B7280;font-size:13px;text-align:center;margin-top:20px;">Need help? Reply to this email or visit our <a href="http://localhost:8000/contact/" style="color:#E11822;">contact page</a>.</p>
+</div>
+<p style="text-align:center;color:#9CA3AF;font-size:12px;margin-top:20px;">© 2025 Leyon Sports Limited. All rights reserved.</p>
+</body></html>

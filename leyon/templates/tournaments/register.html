@@ -1,0 +1,17 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">REGISTRATION</div><h1>{{ tournament.title }}</h1></div></div>
+<section class="lsl-section"><div style="max-width:600px;margin:0 auto;">
+<form method="POST" class="lsl-card" style="padding:36px;">
+{% csrf_token %}
+<div style="background:rgba(225,24,34,.06);border:1px solid rgba(225,24,34,.2);border-radius:10px;padding:16px;margin-bottom:24px;">
+<p style="font-size:13px;color:var(--text-muted);">Registering as:</p>
+<p style="font-weight:700;font-size:16px;">{{ profile.full_name }} ({{ profile.player_id }})</p>
+<p style="font-size:13px;color:var(--text-muted);margin-top:8px;">Entry Fee: <strong style="color:var(--primary);font-size:18px;">{% if tournament.entry_fee == 0 %}FREE{% else %}₹{{ tournament.entry_fee }}{% endif %}</strong></p>
+</div>
+<div class="lsl-form-group"><label class="lsl-form-label">Emergency Contact</label><input type="text" name="emergency_contact" value="{{ profile.emergency_contact_phone }}" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Remarks (optional)</label><textarea name="remarks" class="lsl-form-textarea" rows="3"></textarea></div>
+<button type="submit" class="btn btn-red btn-lg btn-block"><i class="fas fa-check"></i> Confirm Registration</button>
+</form>
+</div></section>
+{% endblock %}

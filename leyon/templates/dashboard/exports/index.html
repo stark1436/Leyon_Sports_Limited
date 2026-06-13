@@ -1,0 +1,55 @@
+{% extends "dashboard/base.html" %}
+{% block page_title %}Exports{% endblock %}
+{% block content %}
+<div class="dash-card">
+<p class="text-sm text-muted mb-3">Download any data in 4 formats. Excel files are styled with Leyon branding.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+
+<div class="dash-card" style="margin:0">
+<div class="dash-card-title">💳 Payments</div>
+<p class="text-sm text-muted mb-3">All payment transactions with status, amounts, methods.</p>
+<div class="flex gap-2">
+<a href="/dashboard/exports/payments/xlsx/" class="btn btn-success btn-sm"><i class="fas fa-file-excel"></i> Excel</a>
+<a href="/dashboard/exports/payments/csv/" class="btn btn-outline btn-sm"><i class="fas fa-file-csv"></i> CSV</a>
+<a href="/dashboard/exports/payments/pdf/" class="btn btn-red btn-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+<a href="/dashboard/exports/payments/docx/" class="btn btn-black btn-sm"><i class="fas fa-file-word"></i> Word</a>
+</div>
+</div>
+
+<div class="dash-card" style="margin:0">
+<div class="dash-card-title">👥 Players List</div>
+<p class="text-sm text-muted mb-3">Complete player roster with stats and contact details.</p>
+<div class="flex gap-2">
+<a href="/dashboard/exports/players/xlsx/" class="btn btn-success btn-sm"><i class="fas fa-file-excel"></i> Excel</a>
+<a href="/dashboard/exports/players/csv/" class="btn btn-outline btn-sm"><i class="fas fa-file-csv"></i> CSV</a>
+<a href="/dashboard/exports/players/pdf/" class="btn btn-red btn-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+<a href="/dashboard/exports/players/docx/" class="btn btn-black btn-sm"><i class="fas fa-file-word"></i> Word</a>
+</div>
+</div>
+
+<div class="dash-card" style="margin:0">
+<div class="dash-card-title">🏆 Tournaments</div>
+<p class="text-sm text-muted mb-3">All tournaments with details, dates, prize pools.</p>
+<div class="flex gap-2">
+<a href="/dashboard/exports/tournaments/xlsx/" class="btn btn-success btn-sm"><i class="fas fa-file-excel"></i> Excel</a>
+<a href="/dashboard/exports/tournaments/csv/" class="btn btn-outline btn-sm"><i class="fas fa-file-csv"></i> CSV</a>
+<a href="/dashboard/exports/tournaments/pdf/" class="btn btn-red btn-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+<a href="/dashboard/exports/tournaments/docx/" class="btn btn-black btn-sm"><i class="fas fa-file-word"></i> Word</a>
+</div>
+</div>
+
+<div class="dash-card" style="margin:0">
+<div class="dash-card-title">📝 Registrations</div>
+<p class="text-sm text-muted mb-3">All tournament registrations across the platform.</p>
+<div class="flex gap-2">
+<a href="/dashboard/exports/registrations/xlsx/" class="btn btn-success btn-sm"><i class="fas fa-file-excel"></i> Excel</a>
+<a href="/dashboard/exports/registrations/csv/" class="btn btn-outline btn-sm"><i class="fas fa-file-csv"></i> CSV</a>
+<a href="/dashboard/exports/registrations/pdf/" class="btn btn-red btn-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+<a href="/dashboard/exports/registrations/docx/" class="btn btn-black btn-sm"><i class="fas fa-file-word"></i> Word</a>
+</div>
+</div>
+
+</div>
+</div>
+{% endblock %}

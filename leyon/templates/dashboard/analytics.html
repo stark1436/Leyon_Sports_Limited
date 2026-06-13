@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}
+{% block page_title %}Analytics{% endblock %}
+{% block content %}
+<div class="chart-grid">
+  <div class="dash-card">
+    <div class="dash-card-title">Revenue Trend</div>
+    <div class="chart-wrap"><canvas id="ch1"></canvas></div>
+  </div>
+  <div class="dash-card">
+    <div class="dash-card-title">Sport Distribution</div>
+    <div class="chart-wrap"><canvas id="ch2"></canvas></div>
+  </div>
+</div>
+<div class="chart-grid">
+  <div class="dash-card">
+    <div class="dash-card-title">Profit vs Expenses by Tournament</div>
+    <div class="chart-wrap"><canvas id="ch3"></canvas></div>
+  </div>
+  <div class="dash-card">
+    <div class="dash-card-title">Player Growth Trend</div>
+    <div class="chart-wrap"><canvas id="ch4"></canvas></div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+const RED='#E11822';
+Chart.defaults.font.family='Inter';Chart.defaults.color='#6B7280';
+fetch('/dashboard/api/analytics/revenue/?days=90').then(r=>r.json()).then(d=>{
+  new Chart(document.getElementById('ch1'),{type:'line',data:{labels:d.labels,datasets:[{label:'Revenue',data:d.datasets[0].data,borderColor:RED,backgroundColor:'rgba(225,24,34,.1)',fill:true,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false}});
+});
+fetch('/dashboard/api/analytics/sport/').then(r=>r.json()).then(d=>{
+  new Chart(document.getElementById('ch2'),{type:'doughnut',data:{labels:d.labels,datasets:[{data:d.data,backgroundColor:['#E11822','#0D0D0D','#FF6B00','#16A34A','#2563EB','#9333EA','#F59E0B','#06B6D4']}]},options:{responsive:true,maintainAspectRatio:false}});
+});
+fetch('/dashboard/api/analytics/profit/').then(r=>r.json()).then(d=>{
+  new Chart(document.getElementById('ch3'),{type:'bar',data:{labels:d.labels,datasets:[{label:'Revenue',data:d.revenue,backgroundColor:'#16A34A'},{label:'Expenses',data:d.expenses,backgroundColor:'#E11822'}]},options:{responsive:true,maintainAspectRatio:false}});
+});
+fetch('/dashboard/api/analytics/player-growth/').then(r=>r.json()).then(d=>{
+  new Chart(document.getElementById('ch4'),{type:'line',data:{labels:d.labels,datasets:[{label:'New Players',data:d.data,borderColor:RED,backgroundColor:'rgba(225,24,34,.1)',fill:true,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false}});
+});
+</script>
+{% endblock %}
