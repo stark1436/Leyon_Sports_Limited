@@ -1,0 +1,31 @@
+{% extends "dashboard/base.html" %}
+{% block page_title %}Homepage Video Hero{% endblock %}
+{% block content %}
+<form method="POST" enctype="multipart/form-data" class="dash-card">
+{% csrf_token %}
+<div class="form-group">
+<label class="form-label">Video File (MP4)</label>
+<input type="file" name="video_file" accept="video/mp4" class="form-input">
+<div class="form-help">Upload an MP4 file (max 10MB recommended). For larger videos, use YouTube/Vimeo URL below.</div>
+{% if video.video_file %}<div class="text-xs mt-2 text-muted">Current: {{ video.video_file.name }}</div>{% endif %}
+</div>
+<div class="form-group">
+<label class="form-label">OR Video URL (YouTube/Vimeo)</label>
+<input type="url" name="video_url" class="form-input" value="{{ video.video_url }}" placeholder="https://youtube.com/watch?v=...">
+</div>
+<div class="form-group">
+<label class="form-label">Poster / Fallback Image</label>
+<input type="file" name="poster_image" accept="image/*" class="form-input">
+<div class="form-help">Shown while video loads or on mobile (saves data).</div>
+{% if video.poster_image %}<img src="{{ video.poster_image.url }}" style="max-height:120px;margin-top:8px;border-radius:8px">{% endif %}
+</div>
+<div class="form-group">
+<label class="form-label">Overlay Darkness (0.0 - 1.0)</label>
+<input type="number" name="overlay_opacity" step="0.05" min="0" max="1" class="form-input" value="{{ video.overlay_opacity }}">
+<div class="form-help">Dark overlay opacity for text readability (0.55 recommended).</div>
+</div>
+<label class="form-check mb-3"><input type="checkbox" name="is_active" {% if video.is_active %}checked{% endif %}> Show on homepage</label>
+<button class="btn btn-red"><i class="fas fa-save"></i> Save Video</button>
+<a href="/dashboard/hero/" class="btn btn-outline">Cancel</a>
+</form>
+{% endblock %}

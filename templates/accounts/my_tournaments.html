@@ -1,0 +1,27 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">MY ACCOUNT</div><h1>My Tournaments</h1></div></div>
+<section class="lsl-section"><div style="max-width:1000px;margin:0 auto;">
+{% if registrations %}
+<div style="display:flex;flex-direction:column;gap:14px;">
+{% for r in registrations %}
+<div class="lsl-card" style="padding:20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+  <div style="flex:1;min-width:0;">
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+      <span class="lsl-badge {% if r.status == 'paid' %}lsl-badge-green{% elif r.status == 'pending' %}lsl-badge-gray{% else %}lsl-badge-red{% endif %}">{{ r.get_status_display }}</span>
+      <span style="font-size:12px;color:var(--text-muted);">{{ r.registration_number }}</span>
+    </div>
+    <h3 style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;"><a href="/tournaments/{{ r.tournament.slug }}/">{{ r.tournament.title }}</a></h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">{{ r.tournament.get_sport_display }} · {{ r.tournament.start_date|date:"d M Y" }}</p>
+  </div>
+  {% if r.status == 'pending' and r.tournament.entry_fee > 0 %}
+  <a href="/payments/initiate/{{ r.id }}/" class="btn btn-red"><i class="fas fa-credit-card"></i> Pay Now</a>
+  {% endif %}
+</div>
+{% endfor %}
+</div>
+{% else %}
+<div style="text-align:center;padding:60px;color:var(--text-muted);"><p>No tournament registrations yet.</p><a href="/tournaments/" class="btn btn-red mt-2">Browse Tournaments</a></div>
+{% endif %}
+</div></section>
+{% endblock %}

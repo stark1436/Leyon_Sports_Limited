@@ -1,0 +1,39 @@
+{% extends "dashboard/base.html" %}
+{% block page_title %}Settings & Theme{% endblock %}
+{% block content %}
+<form method="POST" class="dash-card">
+{% csrf_token %}
+<div class="dash-card-title">🎨 Theme</div>
+<div class="form-group">
+<label class="form-label">Active Theme (applies site-wide)</label>
+<select name="active_theme" class="form-select">
+{% for key, t in themes.items %}
+<option value="{{ key }}" {% if site.active_theme == key %}selected{% endif %}>{{ t.name }} — {{ t.description }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="dash-card-title mt-4">🏢 Branding</div>
+<div class="form-row">
+<div class="form-group"><label class="form-label">Site Name</label><input type="text" name="site_name" class="form-input" value="{{ site.site_name }}"></div>
+<div class="form-group"><label class="form-label">Tagline</label><input type="text" name="tagline" class="form-input" value="{{ site.tagline }}"></div>
+</div>
+
+<div class="dash-card-title mt-4">🦸 Hero Section</div>
+<div class="form-group"><label class="form-label">Hero Eyebrow</label><input type="text" name="hero_eyebrow" class="form-input" value="{{ site.hero_eyebrow }}"></div>
+<div class="form-row">
+<div class="form-group"><label class="form-label">Hero Title Line 1</label><input type="text" name="hero_title_line1" class="form-input" value="{{ site.hero_title_line1 }}"></div>
+<div class="form-group"><label class="form-label">Hero Title Line 2</label><input type="text" name="hero_title_line2" class="form-input" value="{{ site.hero_title_line2 }}"></div>
+</div>
+<div class="form-group"><label class="form-label">Hero Subtitle</label><textarea name="hero_subtitle" class="form-textarea">{{ site.hero_subtitle }}</textarea></div>
+
+<div class="dash-card-title mt-4">📞 Contact</div>
+<div class="form-row">
+<div class="form-group"><label class="form-label">Contact Email</label><input type="email" name="contact_email" class="form-input" value="{{ site.contact_email }}"></div>
+<div class="form-group"><label class="form-label">Contact Phone</label><input type="tel" name="contact_phone" class="form-input" value="{{ site.contact_phone }}"></div>
+</div>
+<div class="form-group"><label class="form-label">WhatsApp Number (digits only with country code)</label><input type="tel" name="whatsapp_number" class="form-input" value="{{ site.whatsapp_number }}" placeholder="919876543210"></div>
+
+<button class="btn btn-red mt-4"><i class="fas fa-save"></i> Save Settings</button>
+</form>
+{% endblock %}

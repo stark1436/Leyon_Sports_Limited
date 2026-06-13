@@ -1,0 +1,15 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">LEYON CLASH</div><h1>Challenge {{ opponent.full_name }}</h1></div></div>
+<section class="lsl-section"><div style="max-width:600px;margin:0 auto;">
+<form method="POST" class="lsl-card" style="padding:36px;">
+{% csrf_token %}
+<div class="lsl-form-group"><label class="lsl-form-label">Sport *</label>
+<select name="sport" required class="lsl-form-select">{% for k, n in sports %}<option value="{{ k }}">{{ n }}</option>{% endfor %}</select></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Preferred Date</label><input type="date" name="preferred_date" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Preferred Venue</label><input type="text" name="preferred_venue" class="lsl-form-input"></div>
+<div class="lsl-form-group"><label class="lsl-form-label">Message to opponent</label><textarea name="message" class="lsl-form-textarea" rows="4"></textarea></div>
+<button type="submit" class="btn btn-red btn-lg btn-block"><i class="fas fa-fist-raised"></i> Send Challenge</button>
+</form>
+</div></section>
+{% endblock %}

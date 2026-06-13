@@ -1,0 +1,28 @@
+{% extends "dashboard/base.html" %}
+{% load humanize %}
+{% block page_title %}Players{% endblock %}
+{% block content %}
+<div class="dash-card">
+<form method="GET" class="mb-3"><input type="search" name="q" class="form-input" placeholder="Search by name or player ID..." value="{{ request.GET.q }}" style="max-width:400px"></form>
+<table class="dash-table">
+<thead><tr><th>Player ID</th><th>Name</th><th>Sport</th><th>City</th><th>Matches</th><th>Wins</th><th>Points</th><th>Joined</th><th></th></tr></thead>
+<tbody>
+{% for p in players %}
+<tr>
+<td class="text-xs" style="font-family:monospace">{{ p.player_id }}</td>
+<td class="fw-700">{{ p.full_name }}</td>
+<td>{{ p.get_primary_sport_display|default:"—" }}</td>
+<td>{{ p.city }}</td>
+<td>{{ p.total_matches }}</td>
+<td><span class="text-red fw-700">{{ p.wins }}</span></td>
+<td>{{ p.ranking_points|floatformat:0 }}</td>
+<td class="text-xs text-muted">{{ p.created_at|date:"d M Y" }}</td>
+<td><a href="/dashboard/players/{{ p.player_id }}/" class="btn btn-outline btn-sm">View</a></td>
+</tr>
+{% empty %}
+<tr><td colspan="9" class="empty"><i class="fas fa-users"></i><p>No players registered yet</p></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

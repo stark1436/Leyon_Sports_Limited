@@ -1,0 +1,53 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║         🏆  LEYON SPORTS LIMITED — QUICK START                ║
+║              PLAY HARD. WE HANDLE THE REST.                   ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📦 INSIDE THIS PACKAGE:
+   - Complete Django 4.2 project with custom admin dashboard
+   - 126 Python files, 52 templates, 13 apps
+   - 775-line README.md with full setup + deployment guide
+
+🚀 RUN IN 3 STEPS:
+
+   1. EXTRACT
+      tar -xzf leyon_sports_limited.tar.gz
+      cd leyon
+
+   2. SETUP (creates venv, installs deps, runs migrations, seeds data)
+      bash setup.sh
+
+   3. START
+      source venv/bin/activate
+      python manage.py runserver
+
+🌐 OPEN:
+   Public:    http://localhost:8000/
+   Dashboard: http://localhost:8000/dashboard/
+   Admin:     http://localhost:8000/admin/
+
+🔑 LOGIN:
+   admin@leyonsports.in       Admin@1234
+   organizer@leyonsports.in   Organizer@1234
+   arjun.kumar@example.com    Player@1234
+
+📖 READ NEXT:
+   README.md — Full guide:
+   • What's included
+   • Integration setup (WhatsApp, Razorpay, MSG91)
+   • Deployment (DigitalOcean / Railway / Render / Docker)
+   • Manual tasks YOU need to do
+   • Common issues & fixes
+   • Phase 2 roadmap
+
+⚠️ BEFORE GOING LIVE:
+   - Change ALL default passwords
+   - Set DEBUG=False in .env
+   - Configure real domain + HTTPS
+   - Set up Razorpay LIVE keys
+   - Submit WhatsApp templates to Meta
+   - See README.md → "Manual Tasks Required"
+
+═══════════════════════════════════════════════════════════════

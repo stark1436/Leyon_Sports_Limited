@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}
+{% load humanize %}
+{% block page_title %}Tournaments{% endblock %}
+{% block topbar_actions %}
+<a href="/dashboard/tournaments/new/" class="btn btn-red btn-sm"><i class="fas fa-plus"></i> New Tournament</a>
+{% endblock %}
+{% block content %}
+<div class="dash-card">
+  <form method="GET" class="flex gap-2 items-center mb-3">
+    <input type="search" name="q" class="form-input" placeholder="Search tournaments..." value="{{ request.GET.q }}" style="max-width:300px">
+    <select name="status" class="form-select" style="max-width:180px" onchange="this.form.submit()">
+      <option value="">All Statuses</option>
+      <option value="upcoming" {% if status_filter == 'upcoming' %}selected{% endif %}>Upcoming</option>
+      <option value="ongoing" {% if status_filter == 'ongoing' %}selected{% endif %}>Ongoing</option>
+      <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>Completed</option>
+    </select>
+    <button class="btn btn-outline btn-sm">Filter</button>
+  </form>
+  <table class="dash-table">
+    <thead><tr><th>Title</th><th>Sport</th><th>Dates</th><th>Players</th><th>Entry</th><th>Status</th><th>Approved</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for t in tournaments %}
+      <tr>
+        <td class="fw-700">{{ t.title|truncatechars:35 }}</td>
+        <td>{{ t.get_sport_display }}</td>
+        <td class="text-xs">{{ t.start_date|date:"d M" }} – {{ t.end_date|date:"d M Y" }}</td>
+        <td>{{ t.registered_count }}/{{ t.max_players }}</td>
+        <td>{% if t.entry_fee %}₹{{ t.entry_fee|floatformat:0|intcomma }}{% else %}FREE{% endif %}</td>
+        <td><span class="badge badge-{% if t.status == 'ongoing' %}success{% elif t.status == 'upcoming' %}info{% elif t.status == 'completed' %}gray{% else %}danger{% endif %}">{{ t.get_status_display }}</span></td>
+        <td>{% if t.is_approved %}<span class="badge badge-success">✓</span>{% else %}<span class="badge badge-warning">Pending</span>{% endif %}</td>
+        <td class="actions">
+          <a href="/dashboard/tournaments/{{ t.slug }}/" class="btn btn-outline btn-sm">View</a>
+          <a href="/dashboard/tournaments/{{ t.slug }}/edit/" class="btn btn-red btn-sm">Edit</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8" class="empty"><i class="fas fa-trophy"></i><p>No tournaments yet</p><a href="/dashboard/tournaments/new/" class="btn btn-red mt-3"><i class="fas fa-plus"></i> Create First Tournament</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

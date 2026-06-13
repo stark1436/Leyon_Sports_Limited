@@ -1,0 +1,22 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="lsl-page-head"><div class="lsl-page-head-inner"><div class="crumb">LEYON CLASH</div><h1>My Clashes</h1></div></div>
+<section class="lsl-section"><div style="max-width:900px;margin:0 auto;">
+<h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-bottom:14px;">Challenges Received</h2>
+{% for c in received %}
+<div class="lsl-card" style="padding:20px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+<div><strong>{{ c.challenger.full_name }}</strong> challenged you in <strong>{{ c.get_sport_display }}</strong><br><span class="lsl-badge lsl-badge-gray">{{ c.get_status_display }}</span> · {{ c.created_at|date:"d M Y" }}</div>
+{% if c.status == 'pending' %}
+<form method="POST" action="/clash/respond/{{ c.challenge_id }}/" style="display:flex;gap:8px;">{% csrf_token %}
+<button type="submit" name="action" value="accept" class="btn btn-red"><i class="fas fa-check"></i> Accept</button>
+<button type="submit" name="action" value="decline" class="btn btn-outline">Decline</button>
+</form>
+{% endif %}
+</div>
+{% empty %}<p style="color:var(--text-muted);">No challenges received.</p>{% endfor %}
+<h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin:30px 0 14px;">Challenges Sent</h2>
+{% for c in sent %}
+<div class="lsl-card" style="padding:20px;margin-bottom:10px;">You challenged <strong>{{ c.opponent.full_name }}</strong> in <strong>{{ c.get_sport_display }}</strong><br><span class="lsl-badge {% if c.status == 'scheduled' %}lsl-badge-green{% elif c.status == 'declined' %}lsl-badge-red{% else %}lsl-badge-gray{% endif %}">{{ c.get_status_display }}</span></div>
+{% empty %}<p style="color:var(--text-muted);">No challenges sent.</p>{% endfor %}
+</div></section>
+{% endblock %}
